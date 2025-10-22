@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>ShopMind — AI Smart Surveillance</title>
+  <meta name="description" content="ShopMind – AI-powered smart surveillance for store owners. Detect behavior, emotions, and suspicious activity in real time.">
+  <style>
+    :root{
+      --blue:#0B1E3B;
+      --cyan:#00C896;
+      --muted:#667;
+      --card:#fff;
+      --glass: rgba(255,255,255,0.06);
+      --radius:12px;
+    }
+    *{box-sizing:border-box}
+    body{font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Cairo", sans-serif; margin:0; background:linear-gradient(180deg,#f4f8fb,#ffffff); color:var(--blue); -webkit-font-smoothing:antialiased;}
+    header{background:linear-gradient(90deg,var(--blue),#0f2a50); color:white; padding:28px 18px;}
+    .container{max-width:1100px; margin:0 auto; padding:20px;}
+    .brand{display:flex; align-items:center; gap:14px;}
+    .logo{width:64px; height:64px; border-radius:16px; background:linear-gradient(135deg,#3aa0ff,#00d7a4); display:flex; align-items:center; justify-content:center; font-weight:700; font-size:28px; color:white; box-shadow: 0 6px 18px rgba(11,30,59,0.25);}
+    .title{font-size:20px; font-weight:700;}
+    .tag{font-size:14px; color:rgba(255,255,255,0.85); margin-top:4px;}
+    .top-actions{margin-left:auto; display:flex; gap:10px;}
+    .btn{background:white; color:var(--blue); padding:8px 12px; border-radius:10px; font-weight:600; text-decoration:none;}
+    .lang-switch{background:transparent; border:1px solid rgba(255,255,255,0.12); color:white; padding:6px 10px; border-radius:8px; cursor:pointer;}
+    
+    main{padding:28px 0;}
+    .hero{display:grid; grid-template-columns:1fr 460px; gap:22px; align-items:center;}
+    .hero-card{background:var(--card); padding:22px; border-radius:16px; box-shadow:0 6px 18px rgba(11,30,59,0.06);}
+    h1{margin:0; font-size:28px;}
+    p.lead{color:var(--muted); margin-top:10px; font-size:15px;}
+    .features{display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-top:16px;}
+    .feature{background:#fbfdff; padding:14px; border-radius:12px; border:1px solid #eef6fb;}
+    .stores{display:flex; gap:10px; margin-top:20px;}
+    .store-btn{display:inline-flex; align-items:center; gap:10px; padding:10px 14px; background:var(--blue); color:white; border-radius:10px; text-decoration:none; font-weight:700;}
+    .store-btn.ios{background:linear-gradient(90deg,#333,#111);}
+    
+    /* Demo "video" area */
+    .demo{background:linear-gradient(180deg,#0b1e3b06,#ffffff); border-radius:12px; padding:12px; display:flex; flex-direction:column; gap:12px; align-items:center;}
+    .cam-frame{width:420px; height:280px; background:#000; border-radius:8px; position:relative; overflow:hidden; box-shadow:0 10px 30px rgba(11,30,59,0.12); border:6px solid rgba(255,255,255,0.04);}
+    .cam-top{position:absolute; left:8px; top:8px; color:white; font-size:12px; background:rgba(0,0,0,0.35); padding:4px 8px; border-radius:6px;}
+    .person{position:absolute; width:26px; height:54px; border-radius:6px; background:linear-gradient(180deg,#ffd39a,#ff7b5f); transform-origin:center; display:flex; align-items:flex-end; justify-content:center;}
+    .person::after{content:''; width:14px; height:14px; background:#ffffffbb; border-radius:50%; position:absolute; top:-10px;}
+    /* bounding box */
+    .bbox{position:absolute; border:3px solid rgba(255,0,0,0.9); border-radius:6px; pointer-events:none; display:flex; align-items:flex-start; justify-content:flex-start;}
+    .bbox .label{position:absolute; top:-22px; left:0; background:rgba(255,0,0,0.95); color:white; font-weight:700; padding:4px 6px; border-radius:6px; font-size:12px;}
+    .alert{width:100%; background:linear-gradient(90deg,#ff4d4d,#ff8b5b); color:white; padding:8px 12px; border-radius:10px; display:flex; gap:10px; align-items:center; justify-content:center; font-weight:800; box-shadow:0 8px 30px rgba(255,80,80,0.12);}
+    .snapshot{width:130px; height:86px; border-radius:8px; background:#fff; border:2px solid #f0f3f6; display:flex; align-items:center; justify-content:center; color:var(--muted); font-weight:700;}
+    
+    .grid{display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:12px;}
+    footer{margin-top:28px; padding:22px 0; color:var(--muted); font-size:14px;}
+    
+    /* responsive */
+    @media (max-width:980px){ .hero{grid-template-columns:1fr; } .stores{flex-direction:column; align-items:flex-start} .cam-frame{width:100%; height:260px;} .snapshot{width:100%; height:110px;} }
+    /* animation */
+    @keyframes moveA{ 0%{left: -40px; top:200px} 50%{left:220px; top:160px} 100%{left:420px; top:200px} }
+    @keyframes moveB{ 0%{left:420px; top:60px} 50%{left:180px; top:120px} 100%{left:-40px; top:60px} }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container" style="display:flex; align-items:center;">
+      <div class="brand">
+        <div class="logo">S</div>
+        <div>
+          <div class="title">ShopMind</div>
+          <div class="tag">AI Smart Surveillance for Stores</div>
+        </div>
+      </div>
+      <div class="top-actions" style="margin-left:auto;">
+        <button class="lang-switch" id="switchLang">عربي / English</button>
+      </div>
+    </div>
+  </header>
+  <main class="container">
+    <section class="hero">
+      <div class="hero-card">
+        <h1 id="mainTitle">ShopMind — المراقب الذكي لمتجرك</h1>
+        <p class="lead" id="leadText">A professional AI-based surveillance system that analyzes customer behavior and expressions in real time to protect your business.</p>
+        <div class="features" id="features">
+          <div class="feature"><strong>Real-time Alerts</strong><div>Receive instant alerts on suspicious behavior.</div></div>
+          <div class="feature"><strong>Emotion Analysis</strong><div>Detect customer emotions: stress, anger, happiness.</div></div>
+          <div class="feature"><strong>Visitor Analytics</strong><div>Daily counts, peak hours and heatmaps.</div></div>
+        </div>
+        <div class="stores">
+          <a class="store-btn" href="#" id="googleBtn">Google Play</a>
+          <a class="store-btn ios" href="#" id="appleBtn">App Store</a>
+        </div>
+        <div style="margin-top:16px; color:var(--muted)">Privacy • <a href="sandbox:/mnt/data/shopmind_privacy_policy.html" target="_blank">Policy / سياسة الخصوصية</a></div>
+      </div>
+      
+      <aside class="hero-card demo">
+        <div style="width:100%; display:flex; align-items:center; justify-content:space-between;">
+          <div style="font-weight:800">Live Demo — محاكاة</div>
+          <div style="display:flex; gap:8px; align-items:center;">
+            <div class="snapshot" id="snapshot">Snapshot</div>
+            <div style="font-size:12px; color:var(--muted)">Event: <span id="eventLabel">Normal</span></div>
+          </div>
+        </div>
+        <div class="cam-frame" id="cam">
+          <div class="cam-top">CAM-1 • Store Entrance</div>
+          <!-- Animated persons -->
+          <div class="person" id="p1" style="left:-40px; top:200px; animation: moveA 8s linear infinite;"></div>
+          <div class="person" id="p2" style="left:420px; top:60px; animation: moveB 7.2s linear infinite;"></div>
+          <!-- bounding boxes will appear via JS -->
+        </div>
+        <div style="display:flex; gap:8px; width:100%;">
+          <button class="btn" id="playdemo">Play Demo</button>
+          <button class="btn" id="resetdemo">Reset</button>
+        </div>
+        <div style="font-size:13px; color:var(--muted); margin-top:6px; text-align:center;">
+          This animation simulates how ShopMind detects suspicious activity (a simulated theft scenario) and raises an alert.
+        </div>
+      </aside>
+    </section>
+    
+    <section style="margin-top:22px;" class="hero-card">
+      <h2>Features • المميزات</h2>
+      <div class="grid">
+        <div>
+          <h3>Face & Emotion Analysis</h3>
+          <p>Detects expressions like anger, fear, stress, and happiness to provide actionable alerts.</p>
+        </div>
+        <div>
+          <h3>Behavior Detection</h3>
+          <p>Identifies loitering, concealing items, sudden running or falling, and possible thefts.</p>
+        </div>
+        <div>
+          <h3>Privacy First</h3>
+          <p>Videos are stored only with permission. Face embeddings can be disabled to protect privacy.</p>
+        </div>
+        <div>
+          <h3>Multi-Language Support</h3>
+          <p>Interface supports Arabic and English and can be extended to other languages.</p>
+        </div>
+      </div>
+    </section>
+    
+    <section style="margin-top:18px;" class="hero-card">
+      <h2>How it works — كيف يعمل</h2>
+      <ol>
+        <li>Connect your IP cameras (RTSP) or mobile camera to ShopMind.</li>
+        <li>Enable AI analysis for expressions and behavior.</li>
+        <li>Receive instant alerts and snapshots when suspicious actions are detected.</li>
+      </ol>
+    </section>
+    
+    <footer class="hero-card">
+      <div style="display:flex; align-items:center; gap:12px; justify-content:space-between;">
+        <div>
+          <strong>ShopMind</strong><div style="color:var(--muted)">AI Smart Surveillance • المراقب الذكي</div>
+        </div>
+        <div style="text-align:right; color:var(--muted)">
+          Contact: <a href="mailto:brahmiwalid960@gmail.com">brahmiwalid960@gmail.com</a><br/>
+          Phone: +213549986114
+        </div>
+      </div>
+    </footer>
+  </main>
+  
+  <script>
+    // bilingual content toggle (simple)
+    let arabic = false;
+    const switchBtn = document.getElementById('switchLang');
+    switchBtn.addEventListener('click', ()=>{
+      arabic = !arabic;
+      if(arabic){
+        document.documentElement.lang='ar'; document.documentElement.dir='rtl';
+        document.getElementById('mainTitle').innerText = 'ShopMind — المراقب الذكي لمتجرك';
+        document.getElementById('leadText').innerText = 'نظام مراقبة احترافي قائم على الذكاء الاصطناعي يحلل سلوك وتعابير العملاء في الوقت الفعلي لحماية نشاطك.';
+        document.getElementById('googleBtn').innerText='تنزيل من بلاي';
+        document.getElementById('appleBtn').innerText='تنزيل من آب ستور';
+        document.getElementById('eventLabel').innerText='طبيعي';
+      } else {
+        document.documentElement.lang='en'; document.documentElement.dir='ltr';
+        document.getElementById('mainTitle').innerText = 'ShopMind — AI Smart Surveillance for Your Store';
+        document.getElementById('leadText').innerText = 'A professional AI-based surveillance system that analyzes customer behavior and expressions in real time to protect your business.';
+        document.getElementById('googleBtn').innerText='Google Play';
+        document.getElementById('appleBtn').innerText='App Store';
+        document.getElementById('eventLabel').innerText='Normal';
+      }
+    });
+    
+    // Demo simulation logic
+    const cam = document.getElementById('cam');
+    const p1 = document.getElementById('p1');
+    const p2 = document.getElementById('p2');
+    const play = document.getElementById('playdemo');
+    const reset = document.getElementById('resetdemo');
+    const snapshot = document.getElementById('snapshot');
+    const eventLabel = document.getElementById('eventLabel');
+    let bbox, bbox2, alertBox;
+    function createBox(id, x,y,w,h, label){
+      const b = document.createElement('div');
+      b.className='bbox'; b.style.left=x+'px'; b.style.top=y+'px'; b.style.width=w+'px'; b.style.height=h+'px';
+      const lab = document.createElement('div'); lab.className='label'; lab.innerText = label; b.appendChild(lab);
+      cam.appendChild(b); return b;
+    }
+    function runScenario(){
+      // clear existing boxes
+      cam.querySelectorAll('.bbox').forEach(n=>n.remove());
+      cam.querySelectorAll('.alert').forEach(n=>n.remove());
+      snapshot.innerText='Snapshot';
+      eventLabel.innerText = arabic ? 'طبيعي' : 'Normal';
+      // after 2s, detect p1 near entrance -> normal bbox
+      setTimeout(()=>{
+        bbox = createBox('b1', 60, 150, 70, 120, arabic ? 'شخص' : 'Person');
+        snapshot.innerText='Person Detected';
+      },1200);
+      // after 4s p2 moves close to shelves -> suspicious movement
+      setTimeout(()=>{
+        bbox2 = createBox('b2', 220, 110, 76, 132, arabic ? 'حركة مريبة' : 'Suspicious');
+        // show alert banner
+        const a = document.createElement('div'); a.className='alert'; a.innerText = arabic ? 'تنبيه: سلوك مريب. لقطة محفوظة.' : 'Alert: Suspicious behavior detected. Snapshot saved.';
+        cam.appendChild(a); a.style.position='absolute'; a.style.bottom='8px'; a.style.left='8px'; a.style.right='8px';
+        // update snapshot with simulated image and label
+        snapshot.innerText='ALERT';
+        eventLabel.innerText = arabic ? 'سلوك مريب' : 'Suspicious';
+        // simulate saving snapshot content
+      },4200);
+      // after 8s remove boxes and show result
+      setTimeout(()=>{
+        cam.querySelectorAll('.bbox').forEach(n=>n.remove());
+        cam.querySelectorAll('.alert').forEach(n=>n.remove());
+        snapshot.innerText = (arabic ? 'لقطة محفوظة' : 'Snapshot saved');
+        eventLabel.innerText = arabic ? 'تم الكشف' : 'Detected';
+      },8200);
+    }
+    play.addEventListener('click', ()=> runScenario());
+    reset.addEventListener('click', ()=>{
+      cam.querySelectorAll('.bbox').forEach(n=>n.remove());
+      cam.querySelectorAll('.alert').forEach(n=>n.remove());
+      snapshot.innerText = 'Snapshot';
+      eventLabel.innerText = arabic ? 'طبيعي' : 'Normal';
+    });
+  </script>
+</body>
+</html>
